@@ -13,7 +13,17 @@ BEATS = ("Make agents", "Win bounties", "Bank USDC")
 
 
 def build_slogan(beats):
-    """Join the beats into a single punchy line."""
+    """Join the beats into a single punchy line.
+
+    Each beat must already be one clean phrase: non-empty, single
+    line, no leading/trailing whitespace. A bad beat fails here,
+    at build time, instead of slipping through to the gate check.
+    """
+    for beat in beats:
+        if not isinstance(beat, str) or not beat or beat != beat.strip():
+            raise ValueError(f"bad slogan beat: {beat!r}")
+        if "\n" in beat or "\r" in beat:
+            raise ValueError(f"bad slogan beat: {beat!r}")
     return ". ".join(beats) + "."
 
 
